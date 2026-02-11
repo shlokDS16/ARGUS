@@ -65,7 +65,7 @@ export default function VisionLab() {
 
                 if (geoRes.ok) {
                     const geoResult = await geoRes.json();
-                    setUploadResult(prev => ({ ...prev, geotag: geoResult }));
+                    setUploadResult((prev: any) => ({ ...prev, geotag: geoResult }));
                 }
             }
         } catch (e) {
@@ -293,8 +293,8 @@ export default function VisionLab() {
                             <motion.div
                                 key={idx}
                                 className={`p-4 rounded-lg border ${img.is_authentic
-                                        ? 'bg-emerald-500/5 border-emerald-500/30'
-                                        : 'bg-red-500/5 border-red-500/30'
+                                    ? 'bg-emerald-500/5 border-emerald-500/30'
+                                    : 'bg-red-500/5 border-red-500/30'
                                     }`}
                                 initial={{ opacity: 0, scale: 0.95 }}
                                 animate={{ opacity: 1, scale: 1 }}
@@ -303,8 +303,8 @@ export default function VisionLab() {
                                 <div className="flex justify-between items-start mb-2">
                                     <span className="font-mono text-sm text-white">{img.file_name}</span>
                                     <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${img.is_authentic
-                                            ? 'bg-emerald-500/20 text-emerald-400'
-                                            : 'bg-red-500/20 text-red-400'
+                                        ? 'bg-emerald-500/20 text-emerald-400'
+                                        : 'bg-red-500/20 text-red-400'
                                         }`}>
                                         {img.is_authentic ? 'AUTHENTIC' : 'FAKE'}
                                     </span>
@@ -361,8 +361,8 @@ export default function VisionLab() {
                                 <div className="flex justify-between items-center">
                                     <span className="font-bold text-white">{scenario.entity}</span>
                                     <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${scenario.risk_level === 'HIGH' ? 'bg-red-500/20 text-red-400' :
-                                            scenario.risk_level === 'LOW' ? 'bg-emerald-500/20 text-emerald-400' :
-                                                'bg-amber-500/20 text-amber-400'
+                                        scenario.risk_level === 'LOW' ? 'bg-emerald-500/20 text-emerald-400' :
+                                            'bg-amber-500/20 text-amber-400'
                                         }`}>
                                         {scenario.risk_level}
                                     </span>
